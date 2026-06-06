@@ -1,0 +1,23 @@
+{
+  "id": "009",
+  "title": "阶乘",
+  "difficulty": "Easy",
+  "description": "## 阶乘\n\n给定一个非负整数 **n**，计算 n 的阶乘 **n!**。\n\n阶乘定义：\n- 0! = 1\n- n! = n × (n-1) × (n-2) × ... × 2 × 1（n > 0）\n\n例如：5! = 5 × 4 × 3 × 2 × 1 = 120。",
+  "input_format": "一个整数 `n`（0 ≤ n ≤ 20）。",
+  "output_format": "一个整数：n! 的值。",
+  "constraints": "- 0 ≤ n ≤ 20\n- 结果不超过 64 位整数范围",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "samples": [
+    {"input": "5", "output": "120"},
+    {"input": "0", "output": "1"},
+    {"input": "10", "output": "3628800"}
+  ],
+  "templates": {
+    "c": "#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    long long result = 1;\n    for (int i = 2; i <= n; i++) result *= i;\n    printf(\"%lld\\n\", result);\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    long long result = 1;\n    for (int i = 2; i <= n; i++) result *= i;\n    cout << result << endl;\n    return 0;\n}\n",
+    "java": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        long result = 1;\n        for (int i = 2; i <= n; i++) result *= i;\n        System.out.println(result);\n    }\n}\n",
+    "python": "n = int(input())\nresult = 1\nfor i in range(2, n + 1):\n    result *= i\nprint(result)\n",
+    "javascript": "const n = parseInt(require('fs').readFileSync(0, 'utf-8').trim());\nlet result = 1n;\nfor (let i = 2n; i <= n; i++) result *= i;\nconsole.log(String(result));\n"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "testcases": [
+    {"input": "radar", "expected": "YES"},
+    {"input": "hello", "expected": "NO"},
+    {"input": "a", "expected": "YES"},
+    {"input": "ab", "expected": "NO"},
+    {"input": "level", "expected": "YES"},
+    {"input": "palindrome", "expected": "NO"},
+    {"input": "abccba", "expected": "YES"}
+  ]
+}

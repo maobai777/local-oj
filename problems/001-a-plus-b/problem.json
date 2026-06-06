@@ -1,0 +1,22 @@
+{
+  "id": "001",
+  "title": "A + B 问题",
+  "difficulty": "Easy",
+  "description": "## A + B Problem\n\nGiven two integers **a** and **b**, calculate their sum.\n\nThis is the classic starting problem. Just read two numbers and print their sum.",
+  "input_format": "A single line containing two integers `a` and `b` separated by a space.",
+  "output_format": "A single integer: `a + b`",
+  "constraints": "- 0 ≤ a, b ≤ 10⁹\n- The result fits in a 32-bit signed integer",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "samples": [
+    {"input": "1 2", "output": "3"},
+    {"input": "100 200", "output": "300"}
+  ],
+  "templates": {
+    "c": "#include <stdio.h>\n\nint main() {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"%d\\n\", a + b);\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a, b;\n    cin >> a >> b;\n    cout << a + b << endl;\n    return 0;\n}\n",
+    "java": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int a = sc.nextInt();\n        int b = sc.nextInt();\n        System.out.println(a + b);\n    }\n}\n",
+    "python": "a, b = map(int, input().split())\nprint(a + b)\n",
+    "javascript": "const [a, b] = require('fs').readFileSync(0, 'utf-8').trim().split(/\\s+/).map(Number);\nconsole.log(a + b);\n"
+  }
+}

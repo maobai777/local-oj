@@ -1,0 +1,22 @@
+{
+  "id": "005",
+  "title": "反转字符串",
+  "difficulty": "Easy",
+  "description": "## 反转字符串\n\n给定一个字符串 **s**，将其反转后输出。\n\n例如：\"hello\" 反转为 \"olleh\"。",
+  "input_format": "一个字符串 `s`（1 ≤ |s| ≤ 1000），只包含大小写英文字母和数字。",
+  "output_format": "反转后的字符串。",
+  "constraints": "- 1 ≤ |s| ≤ 1000\n- 只包含大小写英文字母 (a-z, A-Z) 和数字 (0-9)",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "samples": [
+    {"input": "hello", "output": "olleh"},
+    {"input": "abc123", "output": "321cba"}
+  ],
+  "templates": {
+    "c": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    char s[1001];\n    scanf(\"%s\", s);\n    int len = strlen(s);\n    for (int i = len - 1; i >= 0; i--) {\n        printf(\"%c\", s[i]);\n    }\n    printf(\"\\n\");\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    string s;\n    cin >> s;\n    reverse(s.begin(), s.end());\n    cout << s << endl;\n    return 0;\n}\n",
+    "java": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.next();\n        System.out.println(new StringBuilder(s).reverse().toString());\n    }\n}\n",
+    "python": "s = input().strip()\nprint(s[::-1])\n",
+    "javascript": "const s = require('fs').readFileSync(0, 'utf-8').trim();\nconsole.log(s.split('').reverse().join(''));\n"
+  }
+}

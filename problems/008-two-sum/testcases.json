@@ -1,0 +1,9 @@
+{
+  "testcases": [
+    {"input": "4 9\n2 7 11 15", "expected": "2 7"},
+    {"input": "3 6\n3 2 4", "expected": "2 4"},
+    {"input": "2 10\n5 5", "expected": "5 5"},
+    {"input": "5 0\n-3 4 3 90 -4", "expected": "-4 4"},
+    {"input": "6 100\n50 60 10 40 20 80", "expected": "20 80"}
+  ]
+}

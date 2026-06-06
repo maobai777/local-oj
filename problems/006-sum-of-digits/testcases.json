@@ -1,0 +1,9 @@
+{
+  "testcases": [
+    {"input": "123", "expected": "6"},
+    {"input": "0", "expected": "0"},
+    {"input": "99999", "expected": "45"},
+    {"input": "1000000000", "expected": "1"},
+    {"input": "54321", "expected": "15"}
+  ]
+}

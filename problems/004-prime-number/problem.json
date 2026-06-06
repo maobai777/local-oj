@@ -1,0 +1,24 @@
+{
+  "id": "004",
+  "title": "质数判断",
+  "difficulty": "Medium",
+  "description": "## Prime Number Check\n\nA **prime number** is a natural number greater than 1 that has no positive divisors other than 1 and itself.\n\nGiven a positive integer **n**, determine if it is a prime number.\n\nReturn `YES` if n is prime, `NO` otherwise.",
+  "input_format": "A single integer `n` (1 ≤ n ≤ 10⁶).",
+  "output_format": "Output `YES` if the number is prime, otherwise `NO`.",
+  "constraints": "- 1 ≤ n ≤ 10⁶\n- Note: 1 is NOT a prime number",
+  "time_limit_ms": 2000,
+  "memory_limit_mb": 256,
+  "samples": [
+    {"input": "7", "output": "YES"},
+    {"input": "10", "output": "NO"},
+    {"input": "1", "output": "NO"},
+    {"input": "2", "output": "YES"}
+  ],
+  "templates": {
+    "c": "#include <stdio.h>\n#include <math.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    if (n < 2) {\n        printf(\"NO\\n\");\n        return 0;\n    }\n    int limit = (int)sqrt(n);\n    int ok = 1;\n    for (int i = 2; i <= limit; i++) {\n        if (n % i == 0) {\n            ok = 0;\n            break;\n        }\n    }\n    printf(\"%s\\n\", ok ? \"YES\" : \"NO\");\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    if (n < 2) {\n        cout << \"NO\" << endl;\n        return 0;\n    }\n    int limit = sqrt(n);\n    bool ok = true;\n    for (int i = 2; i <= limit; i++) {\n        if (n % i == 0) {\n            ok = false;\n            break;\n        }\n    }\n    cout << (ok ? \"YES\" : \"NO\") << endl;\n    return 0;\n}\n",
+    "java": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        if (n < 2) {\n            System.out.println(\"NO\");\n            return;\n        }\n        boolean ok = true;\n        for (int i = 2; i * i <= n; i++) {\n            if (n % i == 0) {\n                ok = false;\n                break;\n            }\n        }\n        System.out.println(ok ? \"YES\" : \"NO\");\n    }\n}\n",
+    "python": "n = int(input())\nif n < 2:\n    print(\"NO\")\nelse:\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            print(\"NO\")\n            break\n    else:\n        print(\"YES\")\n",
+    "javascript": "const n = parseInt(require('fs').readFileSync(0, 'utf-8').trim());\nif (n < 2) {\n    console.log('NO');\n} else {\n    let ok = true;\n    for (let i = 2; i * i <= n; i++) {\n        if (n % i === 0) {\n            ok = false;\n            break;\n        }\n    }\n    console.log(ok ? 'YES' : 'NO');\n}\n"
+  }
+}

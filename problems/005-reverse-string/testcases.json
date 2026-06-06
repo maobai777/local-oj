@@ -1,0 +1,9 @@
+{
+  "testcases": [
+    {"input": "hello", "expected": "olleh"},
+    {"input": "abc123", "expected": "321cba"},
+    {"input": "a", "expected": "a"},
+    {"input": "racecar", "expected": "racecar"},
+    {"input": "HelloWorld", "expected": "dlroWolleH"}
+  ]
+}

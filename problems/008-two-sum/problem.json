@@ -1,0 +1,22 @@
+{
+  "id": "008",
+  "title": "两数之和",
+  "difficulty": "Easy",
+  "description": "## 两数之和\n\n给定一个整数数组和一个目标值 **target**，找出数组中和为目标值的两个不同元素的**值**（不是下标）。\n\n输入第一行包含两个整数 **n** 和 **target**，表示数组长度和目标值。\n第二行包含 n 个整数，表示数组元素。\n\n输出两个数（用空格分隔），它们的和等于 target。题目保证有唯一解。输出时较小的数在前。",
+  "input_format": "第一行：n target（2 ≤ n ≤ 1000）\n第二行：n 个整数（在 int 范围内）",
+  "output_format": "两个整数，用空格分隔。较小的数在前。",
+  "constraints": "- 2 ≤ n ≤ 1000\n- 保证有唯一解\n- 数组元素在 32 位有符号整数范围内",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "samples": [
+    {"input": "4 9\n2 7 11 15", "output": "2 7"},
+    {"input": "3 6\n3 2 4", "output": "2 4"}
+  ],
+  "templates": {
+    "c": "#include <stdio.h>\n\nint main() {\n    int n, target;\n    scanf(\"%d %d\", &n, &target);\n    int a[1000];\n    for (int i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    for (int i = 0; i < n; i++) {\n        for (int j = i + 1; j < n; j++) {\n            if (a[i] + a[j] == target) {\n                if (a[i] < a[j]) printf(\"%d %d\\n\", a[i], a[j]);\n                else printf(\"%d %d\\n\", a[j], a[i]);\n                return 0;\n            }\n        }\n    }\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n, target;\n    cin >> n >> target;\n    vector<int> a(n);\n    for (int i = 0; i < n; i++) cin >> a[i];\n    for (int i = 0; i < n; i++) {\n        for (int j = i + 1; j < n; j++) {\n            if (a[i] + a[j] == target) {\n                if (a[i] < a[j]) cout << a[i] << \" \" << a[j] << endl;\n                else cout << a[j] << \" \" << a[i] << endl;\n                return 0;\n            }\n        }\n    }\n    return 0;\n}\n",
+    "java": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), target = sc.nextInt();\n        int[] a = new int[n];\n        for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n        for (int i = 0; i < n; i++) {\n            for (int j = i + 1; j < n; j++) {\n                if (a[i] + a[j] == target) {\n                    if (a[i] < a[j]) System.out.println(a[i] + \" \" + a[j]);\n                    else System.out.println(a[j] + \" \" + a[i]);\n                    return;\n                }\n            }\n        }\n    }\n}\n",
+    "python": "n, target = map(int, input().split())\na = list(map(int, input().split()))\nfor i in range(n):\n    for j in range(i + 1, n):\n        if a[i] + a[j] == target:\n            print(min(a[i], a[j]), max(a[i], a[j]))\n            exit()\n",
+    "javascript": "const input = require('fs').readFileSync(0, 'utf-8').trim().split('\\n');\nconst [n, target] = input[0].split(' ').map(Number);\nconst a = input[1].split(' ').map(Number);\nfor (let i = 0; i < n; i++) {\n    for (let j = i + 1; j < n; j++) {\n        if (a[i] + a[j] === target) {\n            const [x, y] = a[i] < a[j] ? [a[i], a[j]] : [a[j], a[i]];\n            console.log(x, y);\n            process.exit();\n        }\n    }\n}\n"
+  }
+}

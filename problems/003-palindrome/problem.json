@@ -1,0 +1,23 @@
+{
+  "id": "003",
+  "title": "回文判断",
+  "difficulty": "Easy",
+  "description": "## Palindrome Check\n\nA **palindrome** is a string that reads the same forwards and backwards (ignoring case).\n\nGiven a string **s** consisting only of lowercase English letters (a-z), determine if it is a palindrome.\n\nReturn `YES` if it is a palindrome, `NO` otherwise.",
+  "input_format": "A single line containing the string `s` (1 ≤ |s| ≤ 1000).",
+  "output_format": "Output `YES` if the string is a palindrome, otherwise `NO`.",
+  "constraints": "- 1 ≤ |s| ≤ 1000\n- The string contains only lowercase English letters (a-z)",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "samples": [
+    {"input": "radar", "output": "YES"},
+    {"input": "hello", "output": "NO"},
+    {"input": "a", "output": "YES"}
+  ],
+  "templates": {
+    "c": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    char s[1001];\n    scanf(\"%s\", s);\n    int len = strlen(s);\n    int ok = 1;\n    for (int i = 0; i < len / 2; i++) {\n        if (s[i] != s[len - 1 - i]) {\n            ok = 0;\n            break;\n        }\n    }\n    printf(\"%s\\n\", ok ? \"YES\" : \"NO\");\n    return 0;\n}\n",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string s;\n    cin >> s;\n    bool ok = true;\n    int n = s.size();\n    for (int i = 0; i < n / 2; i++) {\n        if (s[i] != s[n - 1 - i]) {\n            ok = false;\n            break;\n        }\n    }\n    cout << (ok ? \"YES\" : \"NO\") << endl;\n    return 0;\n}\n",
+    "java": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.next();\n        boolean ok = true;\n        int n = s.length();\n        for (int i = 0; i < n / 2; i++) {\n            if (s.charAt(i) != s.charAt(n - 1 - i)) {\n                ok = false;\n                break;\n            }\n        }\n        System.out.println(ok ? \"YES\" : \"NO\");\n    }\n}\n",
+    "python": "s = input().strip()\nprint(\"YES\" if s == s[::-1] else \"NO\")\n",
+    "javascript": "const s = require('fs').readFileSync(0, 'utf-8').trim();\nconsole.log(s === s.split('').reverse().join('') ? 'YES' : 'NO');\n"
+  }
+}
